@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
+<title>KaTGat_shap | فروشگاه خدمات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+ --bg:#0d0e18;--card:#171927;--card2:#202337;
+ --text:#fff;--muted:#a6a9bc;--purple:#8b5cf6;
+ --pink:#d946ef;--green:#22c55e;--line:#303349;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+}
+button,input{font-family:inherit}
+header{
+ padding:20px 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ background:#121321;position:sticky;top:0;z-index:5;
+}
+.logo{font-size:23px;font-weight:900;color:#c4a5fd}
+.logo span{color:#fff}
+.header-tag{font-size:11px;color:#c4b5fd;background:#28213d;padding:7px 12px;border-radius:20px}
+.hero{
+ margin:25px auto;max-width:1100px;width:90%;
+ padding:35px 25px;border-radius:25px;
+ background:linear-gradient(120deg,#34205f,#171a34 65%,#24143e);
+ border:1px solid #554080;
+}
+.hero h1{font-size:27px;margin:0 0 10px}
+.hero p{color:#d1c9e8;font-size:13px;line-height:2}
+.hero strong{color:#e9d5ff}
+.container{max-width:1100px;width:90%;margin:auto}
+.section-title{font-size:19px;margin:30px 0 17px}
+.categories{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.category{
+ background:var(--card);border:1px solid var(--line);
+ padding:20px 10px;border-radius:17px;text-align:center;
+ cursor:pointer;transition:.2s;
+}
+.category:hover,.category.active{
+ border-color:var(--purple);background:#24203a;
+ transform:translateY(-2px);
+}
+.category .emoji{font-size:29px}
+.category h3{font-size:14px;margin:8px 0 0}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.product{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:17px;padding:17px;
+}
+.product h3{font-size:14px;margin:0 0 8px}
+.product p{font-size:11px;color:var(--muted)}
+.price{font-size:17px;font-weight:900;color:#c4b5fd;margin:13px 0}
+.unit{font-size:10px;color:var(--muted)}
+.buy{
+ width:100%;border:0;border-radius:11px;padding:11px;
+ background:linear-gradient(90deg,#7c3aed,#a855f7);
+ color:white;font-weight:800;cursor:pointer;
+}
+.buy:hover{opacity:.85}
+.panel{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:20px;padding:20px;margin:25px 0;
+}
+.panel h2{font-size:17px;margin-top:0}
+label{display:block;font-size:12px;color:#c9cadd;margin:13px 0 7px}
+input{
+ width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:10px;background:var(--card2);color:white;
+ outline:none;
+}
+input:focus{border-color:var(--purple)}
+.card-number{
+ direction:ltr;text-align:center;font-size:21px;
+ letter-spacing:2px;color:#d8b4fe;font-weight:800;
+ padding:17px;background:#222039;border-radius:12px;
+ margin:15px 0 8px;
+}
+.muted{color:var(--muted);font-size:11px}
+.total{
+ padding:15px;background:#29203f;border-radius:12px;
+ margin-top:17px;display:flex;justify-content:space-between;
+ font-weight:800;
+}
+.action{
+ width:100%;border:0;border-radius:11px;padding:13px;
+ font-weight:800;cursor:pointer;margin-top:12px;
+}
+.primary{background:#8b5cf6;color:white}
+.secondary{background:#25283a;color:white;border:1px solid var(--line)}
+.green{background:#15803d;color:white}
+#receiptPreview{
+ width:100%;max-height:250px;object-fit:contain;
+ margin-top:12px;border-radius:12px;display:none;
+ background:#111;
+}
+.notice{
+ background:#29233b;border:1px solid #5b4088;
+ color:#e9d5ff;padding:13px;border-radius:12px;
+ font-size:11px;line-height:2;margin-top:15px;
+}
+footer{
+ text-align:center;color:#8e91a7;padding:25px;
+ font-size:11px;border-top:1px solid var(--line);margin-top:30px;
+}
+@media(max-width:650px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:21px}
+ .category{padding:14px 5px}
+ .category h3{font-size:11px}
+ .card-number{font-size:18px}
+}
+@media(max-width:390px){
+ .products{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">KaTGat_<span>shap</span></div>
+ <div class="header-tag">فروشگاه آنلاین خدمات</div>
+</header>
+
+<section class="hero">
+ <h1>به فروشگاه KaTGat_shap خوش آمدید</h1>
+ <p>
+ ارائه خدمات روبیکا، اینترنت و اینستاگرام
+ <br>
+ <strong>انتخاب کن، سفارش بده و رسید پرداختت رو ارسال کن.</strong>
+ </p>
+</section>
+
+<main class="container">
+
+ <h2 class="section-title">دسته‌بندی خدمات</h2>
+
+ <div class="categories">
+  <div class="category active" onclick="showCategory('rubika',this)">
+   <div class="emoji">💜</div><h3>روبیکا</h3>
+  </div>
+  <div class="category" onclick="showCategory('net',this)">
+   <div class="emoji">🌐</div><h3>اینترنت</h3>
+  </div>
+  <div class="category" onclick="showCategory('insta',this)">
+   <div class="emoji">📸</div><h3>اینستاگرام</h3>
+  </div>
+ </div>
+
+ <h2 class="section-title" id="categoryTitle">خدمات روبیکا</h2>
+ <div class="products" id="products"></div>
+
+ <section class="panel" id="orderPanel">
+  <h2>🛒 ثبت سفارش</h2>
+  <p class="muted">ابتدا یکی از محصولات بالا را انتخاب کن.</p>
+
+  <div id="selectedInfo" class="notice">
+   هنوز محصولی انتخاب نشده است.
+  </div>
+
+  <label>تعداد (واحد هزار عدد یا تعداد بسته)</label>
+  <input id="quantity" type="number" min="1" value="1" oninput="calculate()">
+
+  <label>آیدی یا لینک صفحه مقصد</label>
+  <input id="destination" placeholder="لینک کانال یا صفحه خود را وارد کن">
+
+  <label>نام سفارش‌دهنده</label>
+  <input id="customer" placeholder="نام شما">
+
+  <div class="total">
+   <span>مبلغ قابل پرداخت</span>
+   <span id="total">۰ تومان</span>
+  </div>
+
+  <h2 style="margin-top:25px">💳 اطلاعات پرداخت</h2>
+  <p class="muted">مبلغ را به کارت زیر واریز کنید:</p>
+
+  <div class="card-number" id="cardNumber">
+   6219-8614-5673-6395
+  </div>
+
+  <div style="text-align:center">
+   <b>به نام: خالدی</b>
+  </div>
+
+  <button class="action secondary" onclick="copyCard()">
+   کپی شماره کارت
+  </button>
+
+  <label>تصویر رسید پرداخت</label>
+  <input type="file" id="receipt" accept="image/*" onchange="previewReceipt()">
+  <img id="receiptPreview" alt="پیش‌نمایش رسید">
+
+  <button class="action primary" onclick="makeOrder()">
+   ساخت متن سفارش
+  </button>
+
+  <div id="result" style="display:none">
+   <h2 style="margin-top:25px">📋 متن سفارش شما</h2>
+   <textarea id="orderText" readonly rows="9"
+   style="width:100%;padding:13px;border-radius:10px;background:#222337;color:white;border:1px solid #444"></textarea>
+
+   <button class="action green" onclick="copyOrder()">
+    کپی کامل متن سفارش
+   </button>
+
+   <button class="action primary" onclick="openManager()">
+    ورود به پیوی مدیر در روبیکا
+   </button>
+
+   <div class="notice">
+    بعد از ورود به پیوی مدیر، متن کپی‌شده را ارسال کنید و تصویر رسید را نیز از گالری انتخاب کرده و جداگانه بفرستید.
+   </div>
+  </div>
+
+ </section>
+
+ <div class="notice">
+  توجه: ثبت سفارش به معنی تأیید پرداخت نیست. سفارش پس از بررسی رسید توسط مدیریت پیگیری می‌شود.
+ </div>
+
+</main>
+
+<footer>
+ KaTGat_shap © 2026
+ <br>تمام حقوق محفوظ است.
+</footer>
+
+<script>
+const products={
+ rubika:[
+  {name:"ممبر چنل روبیکا",price:75000,unit:"هر ۱۰۰۰ عدد"},
+  {name:"سین روبیکا",price:2000,unit:"هر ۱۰۰۰ عدد"},
+  {name:"ری‌اکشن روبیکا",price:10000,unit:"هر ۱۰۰۰ عدد"},
+  {name:"فالوور روبیکا",price:20000,unit:"هر ۱۰۰۰ عدد"}
+ ],
+ net:[
+  {name:"بسته اینترنت ۶ گیگ",price:55000,unit:"هر بسته"},
+  {name:"بسته اینترنت ۱۰ گیگ",price:85000,unit:"هر بسته"},
+  {name:"بسته اینترنت ۲۰ گیگ",price:150000,unit:"هر بسته"}
+ ],
+ insta:[
+  {name:"فالوور اینستاگرام",price:180000,unit:"هر ۱۰۰۰ عدد"},
+  {name:"سین اینستاگرام",price:20000,unit:"هر ۱۰۰۰ عدد"},
+  {name:"لایک اینستاگرام",price:55000,unit:"هر ۱۰۰۰ عدد"}
+ ]
+};
+
+let selected=null;
+let category="rubika";
+
+function money(n){
+ return Math.round(n).toLocaleString("en-US")+" تومان";
+}
+
+function showCategory(cat,el){
+ category=cat;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+
+ const titles={
+  rubika:"خدمات روبیکا",
+  net:"خدمات اینترنت",
+  insta:"خدمات اینستاگرام"
+ };
+ document.getElementById("categoryTitle").textContent=titles[cat];
+
+ document.getElementById("products").innerHTML=products[cat].map((p,i)=>`
+ <div class="product">
+  <h3>${p.name}</h3>
+  <p>${p.unit}</p>
+  <div class="price">${money(p.price)}</div>
+  <button class="buy" onclick="selectProduct('${cat}',${i})">
+   انتخاب محصول
+  </button>
+ </div>`).join("");
+}
+
+function selectProduct(cat,index){
+ const p=products[cat][index];
+ selected={...p,category:cat};
+ document.getElementById("selectedInfo").innerHTML=
+ `<b>محصول انتخابی: ${p.name}</b><br>
+ قیمت: ${money(p.price)}<br>
+ واحد: ${p.unit}`;
+
+ document.getElementById("quantity").value=1;
+ document.getElementById("result").style.display="none";
+ calculate();
+ document.getElementById("orderPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function calculate(){
+ if(!selected)return;
+ const q=Math.max(1,Number(document.getElementById("quantity").value)||1);
+ document.getElementById("total").textContent=money(selected.price*q);
+}
+
+function previewReceipt(){
+ const file=document.getElementById("receipt").files[0];
+ const img=document.getElementById("receiptPreview");
+ if(!file){img.style.display="none";return;}
+ if(!file.type.startsWith("image/")){
+  alert("لطفاً یک تصویر انتخاب کنید.");
+  document.getElementById("receipt").value="";
+  return;
+ }
+ img.src=URL.createObjectURL(file);
+ img.style.display="block";
+}
+
+function makeOrder(){
+ if(!selected){
+  alert("لطفاً ابتدا محصول را انتخاب کنید.");
+  return;
+ }
+ const file=document.getElementById("receipt").files[0];
+ if(!file){
+  alert("لطفاً تصویر رسید پرداخت را انتخاب کنید.");
+  return;
+ }
+ const customer=document.getElementById("customer").value.trim();
+ const destination=document.getElementById("destination").value.trim();
+ if(!customer||!destination){
+  alert("نام و آیدی یا لینک مقصد را وارد کنید.");
+  return;
+ }
+ const q=Math.max(1,Number(document.getElementById("quantity").value)||1);
+ const amount=selected.price*q;
+
+ const text=
+ `🛍 سفارش جدید از KaTGat_shap
+
+👤 نام مشتری: ${customer}
+📦 محصول: ${selected.name}
+🔢 تعداد: ${q}
+💰 مبلغ پرداختی: ${money(amount)}
+🔗 مقصد سفارش: ${destination}
+
+💳 کارت پرداخت: 6219861456736395
+👤 صاحب کارت: خالدی
+
+🟡 وضعیت: در انتظار بررسی پرداخت
+
+📎 تصویر رسید پرداخت نیز پیوست شده است.`;
+
+ document.getElementById("orderText").value=text;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyOrder(){
+ const text=document.getElementById("orderText").value;
+ try{
+  await navigator.clipboard.writeText(text);
+  alert("متن سفارش کپی شد.");
+ }catch(e){
+  const box=document.getElementById("orderText");
+  box.select();
+  document.execCommand("copy");
+  alert("متن سفارش کپی شد.");
+ }
+}
+
+async function copyCard(){
+ try{
+  await navigator.clipboard.writeText("6219861456736395");
+  alert("شماره کارت کپی شد.");
+ }catch(e){
+  alert("شماره کارت: 6219861456736395");
+ }
+}
+
+function openManager(){
+ window.location.href="https://rubika.ir/iam_NeXeR_F";
+}
+
+showCategory("rubika",document.querySelector(".category"));
+</script>
+</body>
+</html>
